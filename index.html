@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>清迈签证通 | Chiang Mai Visa Link</title>
+    <meta name="description" content="清迈签证官方指南与入境助手 - 基于泰国移民局官方标准的签证指引">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <!-- Disclaimer Banner -->
+    <div class="disclaimer-banner" id="disclaimerBanner">
+        <p>
+            ⚠️ <span data-i18n="bannerImportant">重要提示：</span>
+            <span data-i18n="bannerText">本工具完全免费，仅供信息参考 | 不提供代办服务 | 不对使用后果承担责任</span>
+            <a href="disclaimer.html" data-i18n="bannerLink">查看完整免责声明</a>
+        </p>
+    </div>
+
+    <!-- Top Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <span class="brand-icon">🛂</span>
+                <span class="brand-text" data-i18n="brandName">清迈签证通</span>
+            </div>
+            <div class="nav-actions">
+                <button class="btn btn-primary entry-helper-btn" id="entryHelperBtn">
+                    <span>✈️</span>
+                    <span data-i18n="entryHelper">入境直通车</span>
+                </button>
+                <div class="lang-toggle">
+                    <button class="lang-btn active" data-lang="zh">🇨🇳 中文</button>
+                    <button class="lang-btn" data-lang="en">🇬🇧 English</button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="hero-content">
+                <h1 data-i18n="heroTitle">您的清迈签证官方指南</h1>
+                <p class="hero-subtitle" data-i18n="heroSubtitle">消除信息不对称，提供基于泰国移民局官方标准的签证指引</p>
+            </div>
+            <div class="hero-decoration">
+                <div class="floating-icon">🏛️</div>
+                <div class="floating-icon">🇹🇭</div>
+                <div class="floating-icon">📋</div>
+            </div>
+        </section>
+
+        <!-- Identity Cards Grid -->
+        <section class="cards-section">
+            <h2 class="section-title" data-i18n="selectIdentity">选择您的身份</h2>
+            <div class="cards-grid">
+                <!-- Guardian Card -->
+                <div class="visa-card" data-visa="guardian">
+                    <div class="card-icon">👨‍👩‍👧</div>
+                    <h3 class="card-title" data-i18n="guardianTitle">我是陪读家长</h3>
+                    <p class="card-desc" data-i18n="guardianDesc">重点解析 50 万泰铢存款要求</p>
+                    <div class="card-highlight">
+                        <span class="highlight-badge" data-i18n="guardianBadge">฿500,000 存款</span>
+                    </div>
+                    <p class="card-ref-note" data-i18n="cardRefNote">* 信息仅供参考，实际以移民局为准</p>
+                </div>
+
+                <!-- Retiree Card -->
+                <div class="visa-card" data-visa="retiree">
+                    <div class="card-icon">🏖️</div>
+                    <h3 class="card-title" data-i18n="retireeTitle">我是退休人士</h3>
+                    <p class="card-desc" data-i18n="retireeDesc">重点解析 80 万存款与退休金</p>
+                    <div class="card-highlight">
+                        <span class="highlight-badge" data-i18n="retireeBadge">฿800,000 存款</span>
+                    </div>
+                    <p class="card-ref-note" data-i18n="cardRefNote">* 信息仅供参考，实际以移民局为准</p>
+                </div>
+
+                <!-- Student Card -->
+                <div class="visa-card" data-visa="student">
+                    <div class="card-icon">📚</div>
+                    <h3 class="card-title" data-i18n="studentTitle">我是学生</h3>
+                    <p class="card-desc" data-i18n="studentDesc">解析教育部批文与出勤要求</p>
+                    <div class="card-highlight">
+                        <span class="highlight-badge" data-i18n="studentBadge">ED 签证</span>
+                    </div>
+                    <p class="card-ref-note" data-i18n="cardRefNote">* 信息仅供参考，实际以移民局为准</p>
+                </div>
+
+                <!-- Elite Card -->
+                <div class="visa-card" data-visa="elite">
+                    <div class="card-icon">💎</div>
+                    <h3 class="card-title" data-i18n="eliteTitle">我是精英签</h3>
+                    <p class="card-desc" data-i18n="eliteDesc">解析 VIP 特权与官方价格</p>
+                    <div class="card-highlight">
+                        <span class="highlight-badge premium" data-i18n="eliteBadge">VIP 长居</span>
+                    </div>
+                    <p class="card-ref-note" data-i18n="cardRefNote">* 信息仅供参考，实际以移民局为准</p>
+                </div>
+
+                <!-- Tourist Card -->
+                <div class="visa-card" data-visa="tourist">
+                    <div class="card-icon">✈️</div>
+                    <h3 class="card-title" data-i18n="touristTitle">我是游客</h3>
+                    <p class="card-desc" data-i18n="touristDesc">落地签 (VOA) 转长签风险警示</p>
+                    <div class="card-highlight">
+                        <span class="highlight-badge warning" data-i18n="touristBadge">⚠️ 需注意</span>
+                    </div>
+                    <p class="card-ref-note" data-i18n="cardRefNote">* 信息仅供参考，实际以移民局为准</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Visa Detail Panels -->
+    <div class="detail-overlay" id="detailOverlay">
+        <div class="detail-panel" id="detailPanel">
+            <button class="close-btn" id="closeDetail">✕</button>
+
+            <!-- Guardian Detail -->
+            <div class="detail-content" data-detail="guardian">
+                <div class="detail-header">
+                    <span class="detail-icon">👨‍👩‍👧</span>
+                    <h2 data-i18n="guardianDetailTitle">陪读家长签证 (Guardian Visa)</h2>
+                </div>
+
+                <div class="detail-section warning-section">
+                    <h3>⚠️ <span data-i18n="officialRequirements">官方硬门槛</span></h3>
+                    <div class="requirement-box">
+                        <div class="requirement-item highlight">
+                            <span class="req-label" data-i18n="depositAmount">资金要求</span>
+                            <span class="req-value">฿500,000</span>
+                        </div>
+                        <div class="requirement-item">
+                            <span class="req-label" data-i18n="freezePeriod">冻结期</span>
+                            <span class="req-value" data-i18n="twoMonths">至少 2 个月</span>
+                        </div>
+                        <div class="requirement-item">
+                            <span class="req-label" data-i18n="coreDoc">核心文件</span>
+                            <span class="req-value" data-i18n="guardianCoreDoc">子女学校证明 + 亲属关系公证</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="detail-section">
+                    <h3>📋 <span data-i18n="requiredDocs">必备材料清单</span></h3>
+                    <ul class="doc-list">
+                        <li><span class="doc-badge original" data-i18n="original">原件</span> <span
+                                data-i18n="guardianDoc1">护照（有效期 6 个月以上）</span></li>
+                        <li><span class="doc-badge copy" data-i18n="copy">复印件</span> <span
+                                data-i18n="guardianDoc2">护照信息页 + 签证页 + 入境章</span></li>
+                        <li><span class="doc-badge original" data-i18n="original">原件</span> <span
+                                data-i18n="guardianDoc3">泰国银行存款证明</span></li>
+                        <li><span class="doc-badge original" data-i18n="original">原件</span> <span
+                                data-i18n="guardianDoc4">子女学校在读证明</span></li>
+                        <li><span class="doc-badge original" data-i18n="original">原件</span> <span
+                                data-i18n="guardianDoc5">亲属关系公证书（双认证）</span></li>
+                        <li><span class="doc-badge copy" data-i18n="copy">复印件</span> <span data-i18n="guardianDoc6">子女护照
+                                + 学生签证</span></li>
+                        <li><span class="doc-badge photo">照片</span> <span data-i18n="guardianDoc7">4x6 cm 白底照片 2
+                                张</span></li>
+                    </ul>
+                </div>
+
+                <div class="detail-section">
+                    <h3>💰 <span data-i18n="govFees">政府规费</span></h3>
+                    <div class="fee-box">
+                        <div class="fee-item">
+                            <span data-i18n="extensionFee">延期费用</span>
+                            <span class="fee-amount">฿1,900</span>
+                        </div>
+                    </div>
+                    <p class="fee-note" data-i18n="feeNote">* 以上为移民局官方收据价格</p>
+                </div>
+
+                <div class="disclaimer">
+                    <p data-i18n="disclaimer">⚠️ 基于当前移民局法规，仅供参考。具体要求请以移民局现场为准。</p>
+                </div>
+
+                <div class="service-cta">
+                    <p data-i18n="servicePrompt">资金未达标？文件不全？不想早起排队？</p>
+                    <button class="btn btn-secondary service-btn" data-i18n="bookService">👉 点击预约合规服务商</button>
+                </div>
+            </div>
+
+            <!-- Retiree Detail -->
+            <div class="detail-content" data-detail="retiree">
+                <div class="detail-header">
+                    <span class="detail-icon">🏖️</span>
+                    <h2 data-i18n="retireeDetailTitle">退休签证 (Retirement Visa / O-A)</h2>
+                </div>
+
+                <div class="detail-section warning-section">
+                    <h3>⚠️ <span data-i18n="officialRequirements">官方硬门槛</span></h3>
+                    <div class="requirement-box">
+                        <div class="requirement-item highlight">
+                            <span class="req-label" data-i18n="depositAmount">资金要求</span>
+                            <span class="req-value">฿800,000</span>
+                        </div>
+                        <div class="requirement-item">
+                            <span class="req-label" data-i18n="altRequirement">或月收入</span>
+                            <span class="req-value">฿65,000/<span data-i18n="month">月</span></span>
+                        </div>
+                        <div class="requirement-item">
+                            <span class="req-label" data-i18n="ageReq">年龄要求</span>
+                            <span class="req-value" data-i18n="fiftyPlus">50 周岁以上</span>
+                        </div>
+                        <div class="requirement-item">
+                            <span class="req-label" data-i18n="freezePeriod">冻结期</span>
+                            <span class="req-value" data-i18n="threeMonths">至少 3 个月</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="detail-section">
+                    <h3>📋 <span data-i18n="requiredDocs">必备材料清单</span></h3>
+                    <ul class="doc-list">
+                        <li><span class="doc-badge original" data-i18n="original">原件</span> <span
+                                data-i18n="retireeDoc1">护照（有效期 18 个月以上）</span></li>
+                        <li><span class="doc-badge copy" data-i18n="copy">复印件</span> <span data-i18n="retireeDoc2">护照信息页
+                                + 所有签证页</span></li>
+                        <li><span class="doc-badge original" data-i18n="original">原件</span> <span
+                                data-i18n="retireeDoc3">泰国银行存款证明 + 存折更新页</span></li>
+                        <li><span class="doc-badge original" data-i18n="original">原件</span> <span
+                                data-i18n="retireeDoc4">无犯罪记录证明（双认证）</span></li>
+                        <li><span class="doc-badge original" data-i18n="original">原件</span> <span
+                                data-i18n="retireeDoc5">健康证明（指定医院）</span></li>
+                        <li><span class="doc-badge original" data-i18n="original">原件</span> <span
+                                data-i18n="retireeDoc6">医疗保险证明</span></li>
+                        <li><span class="doc-badge photo">照片</span> <span data-i18n="retireeDoc7">4x6 cm 白底照片 2 张</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="detail-section">
+                    <h3>💰 <span data-i18n="govFees">政府规费</span></h3>
+                    <div class="fee-box">
+                        <div class="fee-item">
+                            <span data-i18n="extensionFee">延期费用</span>
+                            <span class="fee-amount">฿1,900</span>
+                        </div>
+                    </div>
+                    <p class="fee-note" data-i18n="feeNote">* 以上为移民局官方收据价格</p>
+                </div>
+
+                <div class="disclaimer">
+                    <p data-i18n="disclaimer">⚠️ 基于当前移民局法规，仅供参考。具体要求请以移民局现场为准。</p>
+                </div>
+
+                <div class="service-cta">
+                    <p data-i18n="servicePrompt">资金未达标？文件不全？不想早起排队？</p>
+                    <button class="btn btn-secondary service-btn" data-i18n="bookService">👉 点击预约合规服务商</button>
+                </div>
+            </div>
+
+            <!-- Student Detail -->
+            <div class="detail-content" data-detail="student">
+                <div class="detail-header">
+                    <span class="detail-icon">📚</span>
+                    <h2 data-i18n="studentDetailTitle">学生签证 (ED Visa)</h2>
+                </div>
+
+                <div class="detail-section warning-section">
+                    <h3>⚠️ <span data-i18n="officialRequirements">官方硬门槛</span></h3>
+                    <div class="requirement-box">
+                        <div class="requirement-item highlight">
+                            <span class="req-label" data-i18n="coreDoc">核心文件</span>
+                            <span class="req-value" data-i18n="studentCoreDoc">教育部批文 (Approval Letter)</span>
+                        </div>
+                        <div class="requirement-item">
+                            <span class="req-label" data-i18n="attendanceReq">出勤要求</span>
+                            <span class="req-value" data-i18n="attendanceRate">≥ 80% 出勤率</span>
+                        </div>
+                        <div class="requirement-item">
+                            <span class="req-label" data-i18n="schoolReq">学校资质</span>
+                            <span class="req-value" data-i18n="moeApproved">教育部认可机构</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="detail-section">
+                    <h3>📋 <span data-i18n="requiredDocs">必备材料清单</span></h3>
+                    <ul class="doc-list">
+                        <li><span class="doc-badge original" data-i18n="original">原件</span> <span
+                                data-i18n="studentDoc1">护照（有效期 6 个月以上）</span></li>
+                        <li><span class="doc-badge copy" data-i18n="copy">复印件</span> <span data-i18n="studentDoc2">护照信息页
+                                + 签证页</span></li>
+                        <li><span class="doc-badge original" data-i18n="original">原件</span> <span
+                                data-i18n="studentDoc3">学校录取通知书</span></li>
+                        <li><span class="doc-badge original" data-i18n="original">原件</span> <span
+                                data-i18n="studentDoc4">教育部批文</span></li>
+                        <li><span class="doc-badge original" data-i18n="original">原件</span> <span
+                                data-i18n="studentDoc5">学校出勤记录</span></li>
+                        <li><span class="doc-badge photo">照片</span> <span data-i18n="studentDoc6">4x6 cm 白底照片 2 张</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="detail-section">
+                    <h3>💰 <span data-i18n="govFees">政府规费</span></h3>
+                    <div class="fee-box">
+                        <div class="fee-item">
+                            <span data-i18n="extensionFee">延期费用</span>
+                            <span class="fee-amount">฿1,900</span>
+                        </div>
+                    </div>
+                    <p class="fee-note" data-i18n="feeNote">* 以上为移民局官方收据价格</p>
+                </div>
+
+                <div class="disclaimer">
+                    <p data-i18n="disclaimer">⚠️ 基于当前移民局法规，仅供参考。具体要求请以移民局现场为准。</p>
+                </div>
+
+                <div class="service-cta">
+                    <p data-i18n="servicePrompt">资金未达标？文件不全？不想早起排队？</p>
+                    <button class="btn btn-secondary service-btn" data-i18n="bookService">👉 点击预约合规服务商</button>
+                </div>
+            </div>
+
+            <!-- Elite Detail -->
+            <div class="detail-content" data-detail="elite">
+                <div class="detail-header">
+                    <span class="detail-icon">💎</span>
+                    <h2 data-i18n="eliteDetailTitle">泰国精英签证 (Thailand Elite Visa)</h2>
+                </div>
+
+                <div class="detail-section warning-section">
+                    <h3>⭐ <span data-i18n="vipPrivileges">VIP 特权</span></h3>
+                    <div class="requirement-box elite-box">
+                        <div class="requirement-item highlight">
+                            <span class="req-label" data-i18n="validityPeriod">有效期</span>
+                            <span class="req-value" data-i18n="fiveToTwenty">5-20 年</span>
+                        </div>
+                        <div class="requirement-item">
+                            <span class="req-label" data-i18n="entryType">入境类型</span>
+                            <span class="req-value" data-i18n="multipleEntry">无限次出入境</span>
+                        </div>
+                        <div class="requirement-item">
+                            <span class="req-label" data-i18n="stayPeriod">每次停留</span>
+                            <span class="req-value" data-i18n="oneYearStay">最长 1 年</span>
+                        </div>
+                        <div class="requirement-item">
+                            <span class="req-label" data-i18n="specialService">专属服务</span>
+                            <span class="req-value" data-i18n="vipService">机场接送 + 快速通关</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="detail-section">
+                    <h3>💰 <span data-i18n="officialPrice">官方价格</span></h3>
+                    <div class="elite-pricing">
+                        <div class="price-tier">
+                            <span class="tier-name">Elite Easy Access</span>
+                            <span class="tier-validity" data-i18n="fiveYear">5 年</span>
+                            <span class="tier-price">฿600,000</span>
+                        </div>
+                        <div class="price-tier">
+                            <span class="tier-name">Elite Superiority Extension</span>
+                            <span class="tier-validity" data-i18n="twentyYear">20 年</span>
+                            <span class="tier-price">฿1,000,000</span>
+                        </div>
+                    </div>
+                    <p class="fee-note" data-i18n="eliteFeeNote">* 价格为官方公布价格，可能随政策调整</p>
+                </div>
+
+                <div class="detail-section">
+                    <h3>📋 <span data-i18n="requiredDocs">申请条件</span></h3>
+                    <ul class="doc-list">
+                        <li><span class="doc-badge check">✓</span> <span data-i18n="eliteReq1">年满 20 周岁</span></li>
+                        <li><span class="doc-badge check">✓</span> <span data-i18n="eliteReq2">无泰国犯罪记录</span></li>
+                        <li><span class="doc-badge check">✓</span> <span data-i18n="eliteReq3">无泰国签证禁令</span></li>
+                        <li><span class="doc-badge check">✓</span> <span data-i18n="eliteReq4">持有效护照</span></li>
+                    </ul>
+                </div>
+
+                <div class="disclaimer">
+                    <p data-i18n="disclaimer">⚠️ 基于当前移民局法规，仅供参考。具体要求请以移民局现场为准。</p>
+                </div>
+
+                <div class="service-cta">
+                    <p data-i18n="eliteServicePrompt">想了解更多精英签详情？</p>
+                    <button class="btn btn-secondary service-btn" data-i18n="bookConsultation">👉 点击预约咨询</button>
+                </div>
+            </div>
+
+            <!-- Tourist Detail -->
+            <div class="detail-content" data-detail="tourist">
+                <div class="detail-header">
+                    <span class="detail-icon">✈️</span>
+                    <h2 data-i18n="touristDetailTitle">游客 / 落地签 (Tourist / VOA)</h2>
+                </div>
+
+                <div class="detail-section danger-section">
+                    <h3>🚨 <span data-i18n="riskWarning">风险警示</span></h3>
+                    <div class="warning-box">
+                        <p data-i18n="voaWarning1">⚠️ <strong>落地签 (VOA) 不可直接转长期签证！</strong></p>
+                        <p data-i18n="voaWarning2">很多人误以为可以落地签入境后直接在泰国境内申请长期签证，这是<strong>错误的</strong>。</p>
+                        <p data-i18n="voaWarning3">正确流程：需要先出境（如去老挝、马来西亚），在中国大使馆申请正确的签证类型后再入境。</p>
+                    </div>
+                </div>
+
+                <div class="detail-section">
+                    <h3>📋 <span data-i18n="voaInfo">落地签信息</span></h3>
+                    <div class="requirement-box">
+                        <div class="requirement-item">
+                            <span class="req-label" data-i18n="stayPeriod">停留时间</span>
+                            <span class="req-value" data-i18n="fifteenDays">15 天（可延期 15 天）</span>
+                        </div>
+                        <div class="requirement-item">
+                            <span class="req-label" data-i18n="voaFee">落地签费用</span>
+                            <span class="req-value">฿2,000</span>
+                        </div>
+                        <div class="requirement-item">
+                            <span class="req-label" data-i18n="extensionFee">延期费用</span>
+                            <span class="req-value">฿1,900</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="detail-section">
+                    <h3>📋 <span data-i18n="touristVisaInfo">旅游签信息</span></h3>
+                    <div class="requirement-box">
+                        <div class="requirement-item">
+                            <span class="req-label" data-i18n="stayPeriod">停留时间</span>
+                            <span class="req-value" data-i18n="sixtyDays">60 天（可延期 30 天）</span>
+                        </div>
+                        <div class="requirement-item">
+                            <span class="req-label" data-i18n="applyLocation">申请地点</span>
+                            <span class="req-value" data-i18n="thaiEmbassy">泰国驻华大使馆</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="disclaimer">
+                    <p data-i18n="disclaimer">⚠️ 基于当前移民局法规，仅供参考。具体要求请以移民局现场为准。</p>
+                </div>
+
+                <div class="service-cta">
+                    <p data-i18n="touristServicePrompt">需要帮助规划您的签证路径？</p>
+                    <button class="btn btn-secondary service-btn" data-i18n="bookConsultation">👉 点击预约咨询</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Entry Helper Modal -->
+    <div class="modal-overlay" id="entryHelperModal">
+        <div class="modal-content">
+            <button class="close-btn" id="closeEntryHelper">✕</button>
+            <div class="modal-header">
+                <span class="modal-icon">✈️</span>
+                <h2 data-i18n="entryHelperTitle">入境直通车</h2>
+            </div>
+
+            <div class="modal-section">
+                <h3 data-i18n="officialChannel">🔗 官方直连</h3>
+                <a href="https://thaievisa.go.th" target="_blank" rel="noopener noreferrer" class="official-link-btn">
+                    <span class="link-icon">🌐</span>
+                    <span class="link-text">thaievisa.go.th</span>
+                </a>
+                <p class="official-note" data-i18n="officialNote">👆 唯一官方渠道 | The Only Official Channel</p>
+            </div>
+
+            <div class="modal-section">
+                <h3 data-i18n="fieldTranslation">📝 填写对照助手</h3>
+                <p class="section-desc" data-i18n="fieldTranslationDesc">电子签/入境卡常见字段中英对照</p>
+                <div class="translation-table">
+                    <div class="table-row header">
+                        <span data-i18n="englishField">English Field</span>
+                        <span data-i18n="chineseMeaning">中文释义</span>
+                    </div>
+                    <div class="table-row">
+                        <span>Given Name / First Name</span>
+                        <span data-i18n="fieldGivenName">名</span>
+                    </div>
+                    <div class="table-row">
+                        <span>Surname / Family Name</span>
+                        <span data-i18n="fieldSurname">姓</span>
+                    </div>
+                    <div class="table-row">
+                        <span>Nationality</span>
+                        <span data-i18n="fieldNationality">国籍</span>
+                    </div>
+                    <div class="table-row">
+                        <span>Occupation</span>
+                        <span data-i18n="fieldOccupation">职业</span>
+                    </div>
+                    <div class="table-row">
+                        <span>Port of Arrival</span>
+                        <span data-i18n="fieldPortOfArrival">入境口岸</span>
+                    </div>
+                    <div class="table-row">
+                        <span>Flight Number</span>
+                        <span data-i18n="fieldFlightNumber">航班号</span>
+                    </div>
+                    <div class="table-row">
+                        <span>Purpose of Visit</span>
+                        <span data-i18n="fieldPurpose">访问目的</span>
+                    </div>
+                    <div class="table-row">
+                        <span>Country of Residence</span>
+                        <span data-i18n="fieldResidence">居住国</span>
+                    </div>
+                    <div class="table-row">
+                        <span>Address in Thailand</span>
+                        <span data-i18n="fieldThaiAddress">在泰地址</span>
+                    </div>
+                    <div class="table-row">
+                        <span>Duration of Stay</span>
+                        <span data-i18n="fieldDuration">停留时长</span>
+                    </div>
+                    <div class="table-row">
+                        <span>Date of Birth</span>
+                        <span data-i18n="fieldDOB">出生日期</span>
+                    </div>
+                    <div class="table-row">
+                        <span>Passport Number</span>
+                        <span data-i18n="fieldPassportNo">护照号码</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Service Form Modal -->
+    <div class="modal-overlay" id="serviceFormModal">
+        <div class="modal-content form-modal">
+            <button class="close-btn" id="closeServiceForm">✕</button>
+            <div class="modal-header">
+                <span class="modal-icon">📋</span>
+                <h2 data-i18n="serviceFormTitle">预约合规服务商</h2>
+            </div>
+
+            <form id="serviceForm" class="service-form">
+                <div class="form-group">
+                    <label for="name" data-i18n="formName">称呼 *</label>
+                    <input type="text" id="name" name="name" required placeholder="请输入您的称呼">
+                </div>
+
+                <div class="form-group">
+                    <label for="contact" data-i18n="formContact">联系方式 *</label>
+                    <input type="text" id="contact" name="contact" required placeholder="微信号 / 手机号">
+                </div>
+
+                <div class="form-group">
+                    <label for="visaType" data-i18n="formVisaType">意向签证类型</label>
+                    <select id="visaType" name="visaType">
+                        <option value="" data-i18n="selectPlease">请选择</option>
+                        <option value="guardian" data-i18n="guardianTitle">陪读家长签</option>
+                        <option value="retiree" data-i18n="retireeTitle">退休签</option>
+                        <option value="student" data-i18n="studentTitle">学生签</option>
+                        <option value="elite" data-i18n="eliteTitle">精英签</option>
+                        <option value="other" data-i18n="otherType">其他</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="issue" data-i18n="formIssue">具体困难 *</label>
+                    <textarea id="issue" name="issue" required placeholder="请描述您遇到的问题，如：资金不足、文件不全、时间紧迫等"></textarea>
+                </div>
+
+                <button type="submit" class="btn btn-primary submit-btn" data-i18n="submitForm">提交需求</button>
+            </form>
+
+            <div class="form-success" id="formSuccess" style="display: none;">
+                <span class="success-icon">✅</span>
+                <h3 data-i18n="successTitle">提交成功！</h3>
+                <p data-i18n="successMessage">我们将尽快与您联系</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer enhanced-footer">
+        <div class="footer-content">
+            <p class="footer-main-disclaimer">
+                ⚠️ <strong data-i18n="footerFree">本工具完全免费</strong> |
+                <span data-i18n="footerNoService">不提供任何代办服务</span> |
+                <span data-i18n="footerNoLiability">不对使用后果承担任何责任</span>
+            </p>
+            <p class="footer-sub-disclaimer" data-i18n="footerNonOfficial">
+                非官方机构 | 与泰国政府无关联 | 信息仅供参考
+            </p>
+            <div class="footer-links">
+                <a href="disclaimer.html" data-i18n="footerDisclaimerLink">免责声明</a>
+                <a href="https://www.immigration.go.th" target="_blank" rel="noopener">immigration.go.th</a>
+                <a href="https://thaievisa.go.th" target="_blank" rel="noopener">thaievisa.go.th</a>
+            </div>
+            <p class="footer-copyright">© 2025 清迈签证通 Chiang Mai Visa Link</p>
+        </div>
+    </footer>
+
+    <!-- First Visit Disclaimer Modal -->
+    <div class="disclaimer-modal-overlay" id="firstVisitModal">
+        <div class="disclaimer-modal">
+            <h2>⚠️ <span data-i18n="modalTitle">使用前必读</span></h2>
+            <div class="disclaimer-modal-content">
+                <p><strong data-i18n="modalSubtitle">本工具完全免费，请仔细阅读：</strong></p>
+                <ul>
+                    <li data-i18n="modalItem1">✓ 本工具仅提供信息参考，不提供任何代办服务</li>
+                    <li data-i18n="modalItem2">✓ 不对使用本工具后产生的任何后果承担责任</li>
+                    <li data-i18n="modalItem3">✓ 签证结果由泰国移民局决定，与本工具无关</li>
+                    <li data-i18n="modalItem4">✓ 如需专业服务，请自行联系持牌中介机构</li>
+                    <li data-i18n="modalItem5">✓ 本工具与泰国政府无任何官方关联</li>
+                </ul>
+                <p class="modal-fraud-warning" data-i18n="modalFraudWarning">
+                    🚨 如有任何人以本网站名义收费，均为诈骗行为！
+                </p>
+                <a href="disclaimer.html" target="_blank" class="modal-full-disclaimer"
+                    data-i18n="modalFullDisclaimer">查看完整免责声明 →</a>
+            </div>
+            <div class="disclaimer-modal-actions">
+                <label class="modal-checkbox-label">
+                    <input type="checkbox" id="disclaimerCheck">
+                    <span data-i18n="modalCheckbox">我已阅读并理解以上声明</span>
+                </label>
+                <button class="btn btn-primary modal-accept-btn" id="acceptDisclaimerBtn" disabled
+                    data-i18n="modalAccept">同意并继续</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+
+</html>
