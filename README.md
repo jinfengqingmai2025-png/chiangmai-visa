@@ -12,16 +12,11 @@
 
 ## 部署
 
-### Cloudflare Pages（推荐）
+推荐使用 **Netlify** 拖拽部署（最简单）：
 
-1. Fork 此仓库到你的 GitHub
-2. 登录 [Cloudflare Pages](https://pages.cloudflare.com)
-3. 创建新项目 → 连接 GitHub
-4. 选择此仓库 → 部署
-
-### 本地运行
-
-直接在浏览器中打开 `index.html` 即可。
+1. 访问 https://app.netlify.com/drop
+2. 把整个文件夹拖进去
+3. 等待1分钟，获得网址
 
 ## 文件结构
 

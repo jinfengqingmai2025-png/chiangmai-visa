@@ -482,22 +482,80 @@ function handleFormSubmit(e) {
         timestamp: new Date().toISOString()
     };
 
-    // Save to localStorage (MVP)
-    const leads = JSON.parse(localStorage.getItem('visaLeads') || '[]');
-    leads.push(formData);
-    localStorage.setItem('visaLeads', JSON.stringify(leads));
+    // Submit to Formspree
+    const submitBtn = elements.serviceForm.querySelector('.submit-btn');
+    submitBtn.textContent = '提交中...';
+    submitBtn.disabled = true;
 
-    // Show success message
-    elements.serviceForm.style.display = 'none';
-    elements.formSuccess.style.display = 'block';
+    fetch('https://formspree.io/f/xvzozqwv', {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json',
+            'Accept': 'application/json'
+        },
+        body: JSON.stringify(formData)
+    })
+        .then(response => {
+            if (response.ok) {
+                // Show success message
+                elements.serviceForm.style.display = 'none';
+                elements.formSuccess.style.display = 'block';
 
-    // Reset form after delay
-    setTimeout(() => {
-        elements.serviceForm.reset();
-        elements.serviceForm.style.display = 'grid';
-        elements.formSuccess.style.display = 'none';
-        closeModal(elements.serviceFormModal);
-    }, 2500);
+                // Auto-close after 10 seconds
+                setTimeout(() => {
+                    elements.serviceForm.reset();
+                    elements.serviceForm.style.display = 'grid';
+                    elements.formSuccess.style.display = 'none';
+                    submitBtn.textContent = '提交需求';
+                    submitBtn.disabled = false;
+                    closeModal(elements.serviceFormModal);
+                }, 10000);
+            } else {
+                throw new Error('提交失败');
+            }
+        })
+        .catch(error => {
+            alert('提交失败，请稍后重试。您也可以直接联系我们。');
+            submitBtn.textContent = '提交需求';
+            submitBtn.disabled = false;
+        });
+}
+
+// ===================================
+// Copy Contact Function
+// ===================================
+function copyContact(elementId) {
+    const element = document.getElementById(elementId);
+    const text = element.textContent;
+
+    navigator.clipboard.writeText(text).then(() => {
+        // Find the copy button next to this element
+        const btn = element.parentElement.querySelector('.copy-btn');
+        const originalText = btn.textContent;
+        btn.textContent = '已复制 ✓';
+        btn.classList.add('copied');
+
+        setTimeout(() => {
+            btn.textContent = originalText;
+            btn.classList.remove('copied');
+        }, 2000);
+    }).catch(() => {
+        // Fallback for older browsers
+        const textArea = document.createElement('textarea');
+        textArea.value = text;
+        document.body.appendChild(textArea);
+        textArea.select();
+        document.execCommand('copy');
+        document.body.removeChild(textArea);
+
+        const btn = element.parentElement.querySelector('.copy-btn');
+        btn.textContent = '已复制 ✓';
+        btn.classList.add('copied');
+        setTimeout(() => {
+            btn.textContent = '复制';
+            btn.classList.remove('copied');
+        }, 2000);
+    });
 }
 
 // ===================================
@@ -531,13 +589,10 @@ function initEventListeners() {
         closeModal(elements.detailOverlay);
     });
 
-    // Service form modal
+    // Service form - open Google Form in new tab
     elements.serviceButtons.forEach(btn => {
         btn.addEventListener('click', () => {
-            closeModal(elements.detailOverlay);
-            setTimeout(() => {
-                openModal(elements.serviceFormModal);
-            }, 300);
+            window.open('https://docs.google.com/forms/d/e/1FAIpQLScUCFKACLUmsGLqa3qeTGKg5kP7cAdmVKVu7P9JkFTrLyplnA/viewform', '_blank');
         });
     });
 
@@ -601,6 +656,40 @@ function initFirstVisitModal() {
 }
 
 // ===================================
+// FAQ Accordion
+// ===================================
+function initFaqAccordion() {
+    // Category toggles
+    const categoryHeaders = document.querySelectorAll('.faq-category-header');
+    categoryHeaders.forEach(header => {
+        header.addEventListener('click', () => {
+            const category = header.parentElement;
+            category.classList.toggle('active');
+        });
+    });
+
+    // Individual question toggles
+    const faqQuestions = document.querySelectorAll('.faq-question');
+    faqQuestions.forEach(question => {
+        question.addEventListener('click', () => {
+            const faqItem = question.parentElement;
+            const isActive = faqItem.classList.contains('active');
+
+            // Close all other items in the same category
+            const categoryContent = faqItem.parentElement;
+            categoryContent.querySelectorAll('.faq-item').forEach(item => {
+                item.classList.remove('active');
+            });
+
+            // Toggle current item
+            if (!isActive) {
+                faqItem.classList.add('active');
+            }
+        });
+    });
+}
+
+// ===================================
 // Initialization
 // ===================================
 function init() {
@@ -620,10 +709,10 @@ function init() {
 
     initEventListeners();
     initFirstVisitModal();
+    initFaqAccordion();
 
     console.log('🛂 清迈签证通 initialized');
 }
 
 // Start application
 document.addEventListener('DOMContentLoaded', init);
-
